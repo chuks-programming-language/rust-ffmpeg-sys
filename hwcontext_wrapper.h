@@ -22,7 +22,7 @@ typedef struct CUstream_st *CUstream;
 #endif
 
 // ── D3D11VA (Windows only: gated on <d3d11.h>) ────────────────────────────
-#if __has_include(<libavutil/hwcontext_d3d11va.h>) && __has_include(<d3d11.h>)
+#if 0 /* d3d disabled for cross-bindgen */ && __has_include(<libavutil/hwcontext_d3d11va.h>) && __has_include(<d3d11.h>)
 #define __d3d11_h__
 typedef struct ID3D11Device ID3D11Device;
 typedef struct ID3D11DeviceContext ID3D11DeviceContext;
@@ -34,7 +34,7 @@ typedef unsigned int UINT;
 #endif
 
 // ── D3D12VA (Windows only: gated on <d3d12.h>) ────────────────────────────
-#if __has_include(<libavutil/hwcontext_d3d12va.h>) && __has_include(<d3d12.h>)
+#if 0 /* d3d disabled for cross-bindgen */ && __has_include(<libavutil/hwcontext_d3d12va.h>) && __has_include(<d3d12.h>)
 #define __d3d12_h__
 #define __d3d12sdklayers_h__
 #define __d3d12video_h__
