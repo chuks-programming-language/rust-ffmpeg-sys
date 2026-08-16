@@ -560,6 +560,13 @@ fn build(sysroot: Option<&str>) -> io::Result<()> {
     // stop autodetected libraries enabling themselves, causing linking errors
     configure.arg("--disable-autodetect");
 
+    // zlib is a system library on every platform (libz on macOS/Linux, shipped
+    // with mingw-w64 on Windows), so it is safe to enable explicitly even with
+    // autodetect off. It unlocks the PNG/APNG encoders + decoders, which several
+    // consumers need for lossless/alpha image output. Self-contained: links the
+    // system zlib, no third-party dependency.
+    configure.arg("--enable-zlib");
+
     // do not build programs since we don't need them
     configure.arg("--disable-programs");
 
